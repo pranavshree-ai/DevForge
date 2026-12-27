@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     DevForge Universal Skill Installer (Windows PowerShell 5.1+ compatible).
 .DESCRIPTION
@@ -158,7 +158,7 @@ function Load-Manifest() {
         return (ConvertTo-HashtableDeep (Get-Content -Path $ManifestPath -Raw | ConvertFrom-Json))
     }
     return [ordered]@{
-        version = '1.2.0'
+        version = '1.3.0'
         installedAt = (Get-Date).ToString('o')
         antigravity = [ordered]@{
             installed = $false
@@ -190,7 +190,7 @@ function Save-Manifest($Manifest) {
 
 # --- 1. Detect runtimes & agents ---
 Write-Host ""
-Write-Host "DevForge Universal Installer v1.2.0" -ForegroundColor White
+Write-Host "DevForge Zero-Config Installer v1.3.0" -ForegroundColor White
 Write-Host "===================================" -ForegroundColor DarkGray
 if ($DryRun) { Write-WarnMsg "DRY-RUN MODE: No files or configs will be modified." }
 
@@ -444,7 +444,7 @@ if (-not $DryRun -and (Test-Path $BackupRoot)) {
 }
 Write-Host ""
 Write-Host "Next Steps:" -ForegroundColor White
-Write-Host "  1. Run '.\scripts\doctor.ps1' to check live status of all 15 integrations."
-Write-Host "  2. If using remote OAuth MCPs (Figma, GitHub, Supabase, Vercel, Sentry), sign in via your agent client."
-Write-Host "     See docs\AUTHENTICATION.md for details."
+Write-Host "  1. Start developing immediately — zero optional OAuth logins or API keys required."
+Write-Host "     Optional MCPs automatically fall back to local/public tools (git, SQLite/Postgres, shadcn, official docs, native search)."
+Write-Host "  2. Optional: run '.\scripts\doctor.ps1' to view operational vs fallback capability tiers."
 Write-Host ""

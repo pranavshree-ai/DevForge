@@ -2,6 +2,17 @@
 
 All notable changes to DevForge will be documented in this file.
 
+## [1.3.0] - 2026-12-27 *(Zero-Configuration Universal Release)*
+
+### Added
+- **Capability-based classification** across all 15 integrations (`local-operational`, `public-operational`, `optional-auth`, `unavailable-fallback`, `unsupported`) in `references/tool-registry.json` (`schemaVersion: 1.3.0`).
+- **Automatic non-blocking fallback resolution** (`resolve_fallbacks`) in `scripts/router.py` covering Figma, 21st.dev, GitHub MCP, Supabase, Vercel MCP, Sentry, Serena, and Context7.
+- **v1.3.0 release notes** (`docs/RELEASE-v1.3.0.md`) and zero-config isolated smoke tests.
+
+### Changed
+- **Zero-config rules & installer (`v1.3.0`)**: Updated `SKILL.md`, `AGENTS.md`, `CLAUDE.md.snippet`, `scripts/install.ps1`, and `scripts/mcp_health.py` so fresh developers start building immediately with zero mandatory OAuth, API keys, OmniRoute, or background services.
+- **Never nag for optional auth**: Explicitly prohibited repeatedly requesting authentication for unavailable optional tools.
+
 ## [1.2.0] - 2026-12-27 *(Frozen Release)*
 
 ### Changed

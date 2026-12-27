@@ -121,6 +121,34 @@ class TestIntelligentRouter(unittest.TestCase):
         self.assertIn("playwright-mcp", res["primaryTools"])
         self.assertIn("references/testing-standards.md", res["referencesToLoad"])
 
+    def test_zero_config_fallbacks_never_block(self) -> None:
+        cases = [
+            ("Redesign checkout using Figma frame", {"has_figma_url": True}, "figma-mcp", "Stitch"),
+            ("Fix Supabase SQL database query", {"uses_supabase": True}, "supabase-mcp", "SQLite"),
+            ("Investigate Sentry production incident", {}, "sentry-mcp", "Structured logging"),
+        ]
+        for prompt, ctx, tool_id, fb_word in cases:
+            res = router.route_task(prompt, context=ctx, authenticated_ids=set())
+            self.assertFalse(res["authBlocked"])
+            self.assertNotIn(tool_id, res["activeTools"])
+            matched = [f for f in res["fallbacks"] if f["tool"] == tool_id]
+            self.assertTrue(matched, f"Expected fallback for {tool_id} in {res}")
+            self.assertIn(fb_word.lower(), matched[0]["fallback"].lower())
+
+    def test_serena_unavailable_falls_back_to_native(self) -> None:
+        res = router.route_task("Refactor module architecture across files", unavailable_ids={"serena-mcp"})
+        self.assertFalse(res["authBlocked"])
+        self.assertIn("devforge-fast-engine", res["activeTools"])
+
+    def test_registry_capability_tiers_valid(self) -> None:
+        valid = {"local-operational", "public-operational", "optional-auth", "unavailable-fallback", "unsupported"}
+        reg = router.load_registry()
+        for item in reg["integrations"]:
+            self.assertIn(item.get("capabilityTier"), valid, f"Bad tier for {item['id']}")
+        by_id = {i["id"]: i for i in reg["integrations"]}
+        self.assertFalse(by_id["vercel-mcp"]["required"])
+        self.assertTrue(by_id["vercel-agent-skills"]["required"])
+
 
 class TestSafetyGuardHook(unittest.TestCase):
     GUARD = ROOT_DIR / "scripts" / "safety_guard.py"

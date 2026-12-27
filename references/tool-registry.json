@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.3.0",
   "verifiedAt": "2026-12-19",
   "integrations": [
     {
@@ -11,8 +11,13 @@
       "type": "skill-reference",
       "officialSource": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["local-skill"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "local-skill"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -20,8 +25,20 @@
       "installMethod": "Reference rules integrated in references/design-intelligence.md; optional upstream clone via git",
       "packageSpec": "nextlevelbuilder/ui-ux-pro-max-skill",
       "pinnedVersion": null,
-      "capabilities": ["design-systems", "color-palettes", "font-pairings", "ui-styles", "ux-rules", "chart-selection"],
-      "taskCategories": ["ui-redesign", "new-frontend-feature", "full-stack-feature", "small-code-change"],
+      "capabilities": [
+        "design-systems",
+        "color-palettes",
+        "font-pairings",
+        "ui-styles",
+        "ux-rules",
+        "chart-selection"
+      ],
+      "taskCategories": [
+        "ui-redesign",
+        "new-frontend-feature",
+        "full-stack-feature",
+        "small-code-change"
+      ],
       "permissions": "read-only-local",
       "estimatedOverhead": "low",
       "healthCheckMethod": "file-exists:references/design-intelligence.md",
@@ -29,7 +46,9 @@
       "defaultProfile": "core",
       "availability": "available-integrated",
       "readOnlyDefault": true,
-      "notes": "Distilled into references/design-intelligence.md to avoid duplicate conflicting SKILL.md files."
+      "notes": "Distilled into references/design-intelligence.md to avoid duplicate conflicting SKILL.md files.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "anthropic-frontend-design",
@@ -39,8 +58,13 @@
       "type": "skill-reference",
       "officialSource": "https://github.com/anthropics/skills",
       "license": "Apache-2.0 (example/design skills; document skills are source-available)",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["local-skill"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "local-skill"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -48,8 +72,17 @@
       "installMethod": "Reference principles integrated in references/design-intelligence.md; optional upstream clone",
       "packageSpec": "anthropics/skills (skills/frontend-design)",
       "pinnedVersion": null,
-      "capabilities": ["aesthetic-direction", "anti-slop-review", "typography-craft", "deliberate-layout"],
-      "taskCategories": ["ui-redesign", "new-frontend-feature", "full-stack-feature"],
+      "capabilities": [
+        "aesthetic-direction",
+        "anti-slop-review",
+        "typography-craft",
+        "deliberate-layout"
+      ],
+      "taskCategories": [
+        "ui-redesign",
+        "new-frontend-feature",
+        "full-stack-feature"
+      ],
       "permissions": "read-only-local",
       "estimatedOverhead": "low",
       "healthCheckMethod": "file-exists:references/design-intelligence.md",
@@ -57,7 +90,9 @@
       "defaultProfile": "core",
       "availability": "available-integrated",
       "readOnlyDefault": true,
-      "notes": "Only skills/frontend-design principles are incorporated; proprietary doc skills are excluded."
+      "notes": "Only skills/frontend-design principles are incorporated; proprietary doc skills are excluded.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "figma-mcp",
@@ -67,27 +102,45 @@
       "type": "mcp-server",
       "officialSource": "https://developers.figma.com/docs/figma-mcp-server/",
       "license": "Proprietary (Figma Terms of Service)",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http", "local-desktop-http"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http",
+        "local-desktop-http"
+      ],
       "authRequired": true,
       "authMethod": "oauth-2.1",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["FIGMA_ACCESS_TOKEN"],
+      "optionalEnvVars": [
+        "FIGMA_ACCESS_TOKEN"
+      ],
       "installMethod": "Remote Streamable HTTP endpoint https://mcp.figma.com/mcp (no local package required)",
       "endpoint": "https://mcp.figma.com/mcp",
       "localFallbackEndpoint": "http://127.0.0.1:3845/mcp",
       "packageSpec": null,
       "pinnedVersion": null,
-      "capabilities": ["design-context", "variables-tokens", "frame-to-code", "component-inspection"],
-      "taskCategories": ["ui-redesign", "new-frontend-feature"],
+      "capabilities": [
+        "design-context",
+        "variables-tokens",
+        "frame-to-code",
+        "component-inspection"
+      ],
+      "taskCategories": [
+        "ui-redesign",
+        "new-frontend-feature"
+      ],
       "permissions": "read-design-files (optional canvas write in remote server)",
       "estimatedOverhead": "medium",
       "healthCheckMethod": "http-reachability:https://mcp.figma.com/mcp",
-      "fallbackStrategy": "Ask user for screenshot, design tokens, or CSS spec; inspect existing app theme",
+      "fallbackStrategy": "Local design exports, HTML, screenshots, and Stitch assets",
       "defaultProfile": "design",
       "availability": "available-requires-auth",
       "readOnlyDefault": true,
-      "notes": "OAuth scope mcp:connect handled by host client. Local Dev Mode endpoint requires Figma Desktop running."
+      "notes": "OAuth scope mcp:connect handled by host client. Local Dev Mode endpoint requires Figma Desktop running.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "shadcn-mcp",
@@ -97,8 +150,13 @@
       "type": "mcp-server",
       "officialSource": "https://ui.shadcn.com/docs/mcp",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "stdio"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -106,20 +164,35 @@
       "installMethod": "npx -y shadcn@4.24.1 mcp",
       "mcpConfig": {
         "command": "npx",
-        "args": ["-y", "shadcn@4.24.1", "mcp"]
+        "args": [
+          "-y",
+          "shadcn@4.24.1",
+          "mcp"
+        ]
       },
       "packageSpec": "shadcn",
       "pinnedVersion": "4.24.1",
-      "capabilities": ["browse-registries", "search-components", "install-components", "blocks-templates"],
-      "taskCategories": ["ui-redesign", "new-frontend-feature", "small-code-change"],
+      "capabilities": [
+        "browse-registries",
+        "search-components",
+        "install-components",
+        "blocks-templates"
+      ],
+      "taskCategories": [
+        "ui-redesign",
+        "new-frontend-feature",
+        "small-code-change"
+      ],
       "permissions": "read-registry-write-local-on-install",
       "estimatedOverhead": "medium",
       "healthCheckMethod": "mcp-stdio-init:npx -y shadcn@4.24.1 mcp",
-      "fallbackStrategy": "Run npx shadcn@latest add/diff via shell or hand-craft accessible component matching project tokens",
+      "fallbackStrategy": "Local reusable components or npx shadcn@latest CLI",
       "defaultProfile": "design",
       "availability": "available-verified-npm",
       "readOnlyDefault": false,
-      "notes": "Requires Node.js/npm. Most effective in projects containing components.json."
+      "notes": "Requires Node.js/npm. Most effective in projects containing components.json.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "magic-21st-mcp",
@@ -129,26 +202,44 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/21st-dev/magic-mcp",
       "license": "MIT (@21st-dev/cli); Legacy proxy @21st-dev/magic: ISC",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http", "stdio-legacy"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http",
+        "stdio-legacy"
+      ],
       "authRequired": true,
       "authMethod": "oauth-or-api-key",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["TWENTY_FIRST_API_KEY"],
+      "optionalEnvVars": [
+        "TWENTY_FIRST_API_KEY"
+      ],
       "installMethod": "Official remote Streamable HTTP https://21st.dev/api/mcp + CLI npx -y @21st-dev/cli@1.19.12 login (supersedes legacy @21st-dev/magic proxy)",
       "endpoint": "https://21st.dev/api/mcp",
       "packageSpec": "@21st-dev/cli",
       "pinnedVersion": "1.19.12",
-      "capabilities": ["ui-component-catalog", "component-generation", "inspiration-search", "component-install"],
-      "taskCategories": ["ui-redesign", "new-frontend-feature"],
+      "capabilities": [
+        "ui-component-catalog",
+        "component-generation",
+        "inspiration-search",
+        "component-install"
+      ],
+      "taskCategories": [
+        "ui-redesign",
+        "new-frontend-feature"
+      ],
       "permissions": "external-api-read",
       "estimatedOverhead": "medium",
       "healthCheckMethod": "http-reachability:https://21st.dev/api/mcp",
-      "fallbackStrategy": "Use shadcn MCP or built-in design-intelligence.md patterns",
+      "fallbackStrategy": "shadcn MCP and local reusable components",
       "defaultProfile": "full",
       "availability": "available-requires-auth",
       "readOnlyDefault": true,
-      "notes": "Upgraded in v1.1.0 to the official unified 21st.dev MCP endpoint (https://21st.dev/api/mcp) and @21st-dev/cli@1.19.12, replacing legacy @21st-dev/magic@0.2.3 proxy."
+      "notes": "Upgraded in v1.1.0 to the official unified 21st.dev MCP endpoint (https://21st.dev/api/mcp) and @21st-dev/cli@1.19.12, replacing legacy @21st-dev/magic@0.2.3 proxy.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "context7-mcp",
@@ -158,30 +249,55 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/upstash/context7",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["stdio", "streamable-http"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "stdio",
+        "streamable-http"
+      ],
       "authRequired": false,
       "authMethod": "optional-api-key",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["CONTEXT7_API_KEY"],
+      "optionalEnvVars": [
+        "CONTEXT7_API_KEY"
+      ],
       "installMethod": "npx -y @upstash/context7-mcp@4.9.15 (or Streamable HTTP https://mcp.context7.com/mcp)",
       "endpoint": "https://mcp.context7.com/mcp",
       "mcpConfig": {
         "command": "npx",
-        "args": ["-y", "@upstash/context7-mcp@4.9.15"]
+        "args": [
+          "-y",
+          "@upstash/context7-mcp@4.9.15"
+        ]
       },
       "packageSpec": "@upstash/context7-mcp",
       "pinnedVersion": "4.9.15",
-      "capabilities": ["library-docs", "version-specific-api-examples", "framework-lookup"],
-      "taskCategories": ["bug-fix", "new-frontend-feature", "new-backend-feature", "full-stack-feature", "architecture-change", "database-operation", "security-issue"],
+      "capabilities": [
+        "library-docs",
+        "version-specific-api-examples",
+        "framework-lookup"
+      ],
+      "taskCategories": [
+        "bug-fix",
+        "new-frontend-feature",
+        "new-backend-feature",
+        "full-stack-feature",
+        "architecture-change",
+        "database-operation",
+        "security-issue"
+      ],
       "permissions": "read-only-external-docs",
       "estimatedOverhead": "low",
       "healthCheckMethod": "http-reachability:https://mcp.context7.com/mcp",
-      "fallbackStrategy": "Inspect local node_modules/site-packages types or run official web documentation search",
+      "fallbackStrategy": "Official public documentation or local type definitions",
       "defaultProfile": "core",
       "availability": "available-verified-npm",
       "readOnlyDefault": true,
-      "notes": "Works without an API key; optional CONTEXT7_API_KEY raises rate limits."
+      "notes": "Works without an API key; optional CONTEXT7_API_KEY raises rate limits.",
+      "capabilityTier": "public-operational",
+      "required": true
     },
     {
       "id": "serena-mcp",
@@ -191,8 +307,13 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/oraios/serena",
       "license": "GPL-3.0-or-later (SolidLSP component: MIT)",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "stdio"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -200,20 +321,44 @@
       "installMethod": "uv tool install --from git+https://github.com/oraios/serena@15c49a362957deeb31adacabe482ec1e32b1667c serena-agent && serena init -b LSP",
       "mcpConfig": {
         "command": "serena",
-        "args": ["start-mcp-server", "--headless", "--agent-interface", "tools", "--project-from-cwd", "--enable-web-dashboard", "false", "--open-web-dashboard", "false"]
+        "args": [
+          "start-mcp-server",
+          "--headless",
+          "--agent-interface",
+          "tools",
+          "--project-from-cwd",
+          "--enable-web-dashboard",
+          "false",
+          "--open-web-dashboard",
+          "false"
+        ]
       },
       "packageSpec": "git+https://github.com/oraios/serena@15c49a362957deeb31adacabe482ec1e32b1667c",
       "pinnedVersion": "15c49a362957deeb31adacabe482ec1e32b1667c",
-      "capabilities": ["semantic-symbol-search", "lsp-navigation", "symbol-level-edit", "cross-file-refactor"],
-      "taskCategories": ["bug-fix", "small-code-change", "architecture-change", "new-backend-feature", "full-stack-feature", "performance-optimization"],
+      "capabilities": [
+        "semantic-symbol-search",
+        "lsp-navigation",
+        "symbol-level-edit",
+        "cross-file-refactor"
+      ],
+      "taskCategories": [
+        "bug-fix",
+        "small-code-change",
+        "architecture-change",
+        "new-backend-feature",
+        "full-stack-feature",
+        "performance-optimization"
+      ],
       "permissions": "read-write-local-workspace",
       "estimatedOverhead": "medium",
       "healthCheckMethod": "binary-exists:uvx",
-      "fallbackStrategy": "Use native agent ripgrep/symbol search and targeted file reads",
+      "fallbackStrategy": "Native file search and symbol navigation",
       "defaultProfile": "core",
       "availability": "requires-uv-runtime",
       "readOnlyDefault": false,
-      "notes": "Requires uv/uvx runtime (not currently installed on this machine; installer reports missing dependency and falls back cleanly)."
+      "notes": "Requires uv/uvx runtime (not currently installed on this machine; installer reports missing dependency and falls back cleanly).",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "vercel-agent-skills",
@@ -223,8 +368,13 @@
       "type": "skill-reference",
       "officialSource": "https://github.com/vercel-labs/agent-skills",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["local-skill"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "local-skill"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -232,16 +382,29 @@
       "installMethod": "npx skills add vercel-labs/agent-skills --list (optional); key patterns distilled in references/frontend-standards.md",
       "packageSpec": "vercel-labs/agent-skills",
       "pinnedVersion": null,
-      "capabilities": ["react-best-practices", "nextjs-performance", "web-design-guidelines", "bundle-optimization"],
-      "taskCategories": ["performance-optimization", "new-frontend-feature", "ui-redesign", "seo", "full-stack-feature"],
+      "capabilities": [
+        "react-best-practices",
+        "nextjs-performance",
+        "web-design-guidelines",
+        "bundle-optimization"
+      ],
+      "taskCategories": [
+        "performance-optimization",
+        "new-frontend-feature",
+        "ui-redesign",
+        "seo",
+        "full-stack-feature"
+      ],
       "permissions": "read-only-local",
       "estimatedOverhead": "low",
       "healthCheckMethod": "file-exists:references/frontend-standards.md",
-      "fallbackStrategy": "Use built-in DevForge frontend-standards.md guidelines",
+      "fallbackStrategy": "Built-in DevForge frontend-standards.md guidelines",
       "defaultProfile": "core",
       "availability": "available-integrated",
       "readOnlyDefault": true,
-      "notes": "Avoid installing duplicate always-on skills that conflict with DevForge; use distilled reference rules."
+      "notes": "Avoid installing duplicate always-on skills that conflict with DevForge; use distilled reference rules.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "github-mcp",
@@ -251,28 +414,50 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/github/github-mcp-server",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http", "stdio-docker"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http",
+        "stdio-docker"
+      ],
       "authRequired": true,
       "authMethod": "oauth-2.1-or-pat",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+      "optionalEnvVars": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
       "installMethod": "Remote Streamable HTTP https://api.githubcopilot.com/mcp/readonly (or Docker ghcr.io/github/github-mcp-server)",
       "endpoint": "https://api.githubcopilot.com/mcp/readonly",
       "writeEndpoint": "https://api.githubcopilot.com/mcp/",
       "dockerImage": "ghcr.io/github/github-mcp-server",
       "packageSpec": null,
       "pinnedVersion": null,
-      "capabilities": ["repo-read", "issues", "pull-requests", "actions-logs", "code-search"],
-      "taskCategories": ["bug-fix", "deployment", "production-incident", "security-issue", "architecture-change"],
+      "capabilities": [
+        "repo-read",
+        "issues",
+        "pull-requests",
+        "actions-logs",
+        "code-search"
+      ],
+      "taskCategories": [
+        "bug-fix",
+        "deployment",
+        "production-incident",
+        "security-issue",
+        "architecture-change"
+      ],
       "permissions": "read-only-default (use /mcp/ only with explicit authorization for writes)",
       "estimatedOverhead": "low",
       "healthCheckMethod": "http-reachability:https://api.githubcopilot.com/mcp/readonly",
-      "fallbackStrategy": "Use local git CLI or GitHub CLI (gh) if installed",
+      "fallbackStrategy": "Native git CLI for local repository operations",
       "defaultProfile": "infra",
       "availability": "available-requires-auth",
       "readOnlyDefault": true,
-      "notes": "Defaults to /readonly endpoint for least-privilege safety."
+      "notes": "Defaults to /readonly endpoint for least-privilege safety.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "playwright-mcp",
@@ -282,8 +467,13 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/microsoft/playwright-mcp",
       "license": "Apache-2.0",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "stdio"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -291,20 +481,37 @@
       "installMethod": "npx -y @playwright/mcp@0.0.88",
       "mcpConfig": {
         "command": "npx",
-        "args": ["-y", "@playwright/mcp@0.0.88"]
+        "args": [
+          "-y",
+          "@playwright/mcp@0.0.88"
+        ]
       },
       "packageSpec": "@playwright/mcp",
       "pinnedVersion": "0.0.88",
-      "capabilities": ["browser-automation", "accessibility-snapshots", "screenshots", "multi-viewport-testing", "e2e-flows"],
-      "taskCategories": ["testing", "ui-redesign", "new-frontend-feature", "full-stack-feature", "bug-fix"],
+      "capabilities": [
+        "browser-automation",
+        "accessibility-snapshots",
+        "screenshots",
+        "multi-viewport-testing",
+        "e2e-flows"
+      ],
+      "taskCategories": [
+        "testing",
+        "ui-redesign",
+        "new-frontend-feature",
+        "full-stack-feature",
+        "bug-fix"
+      ],
       "permissions": "local-browser-execution",
       "estimatedOverhead": "high",
       "healthCheckMethod": "mcp-stdio-init:npx -y @playwright/mcp@0.0.88",
-      "fallbackStrategy": "Use host browser subagent (Antigravity) or Chrome DevTools MCP, or run CLI Playwright tests",
+      "fallbackStrategy": "Native host browser tool or local CLI test runner",
       "defaultProfile": "core",
       "availability": "available-verified-npm",
       "readOnlyDefault": false,
-      "notes": "Prefers structured accessibility snapshots for low token overhead; supports viewport resizing and screenshots."
+      "notes": "Prefers structured accessibility snapshots for low token overhead; supports viewport resizing and screenshots.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "chrome-devtools-mcp",
@@ -314,8 +521,13 @@
       "type": "mcp-server",
       "officialSource": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "license": "BSD-3-Clause",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "stdio"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -323,20 +535,39 @@
       "installMethod": "npx -y chrome-devtools-mcp@1.17.0",
       "mcpConfig": {
         "command": "npx",
-        "args": ["-y", "chrome-devtools-mcp@1.17.0"]
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@1.17.0"
+        ]
       },
       "packageSpec": "chrome-devtools-mcp",
       "pinnedVersion": "1.17.0",
-      "capabilities": ["console-logs", "network-inspection", "dom-styles", "performance-traces", "core-web-vitals", "screenshots"],
-      "taskCategories": ["performance-optimization", "bug-fix", "testing", "seo", "ui-redesign", "production-incident"],
+      "capabilities": [
+        "console-logs",
+        "network-inspection",
+        "dom-styles",
+        "performance-traces",
+        "core-web-vitals",
+        "screenshots"
+      ],
+      "taskCategories": [
+        "performance-optimization",
+        "bug-fix",
+        "testing",
+        "seo",
+        "ui-redesign",
+        "production-incident"
+      ],
       "permissions": "local-chrome-cdp",
       "estimatedOverhead": "high",
       "healthCheckMethod": "mcp-stdio-init:npx -y chrome-devtools-mcp@1.17.0",
-      "fallbackStrategy": "Use Playwright MCP or host browser subagent; report trace limitations explicitly",
+      "fallbackStrategy": "Playwright MCP or native host browser inspection",
       "defaultProfile": "testing",
       "availability": "available-verified-npm",
       "readOnlyDefault": false,
-      "notes": "Verified license in npm metadata for 1.17.0 is BSD-3-Clause."
+      "notes": "Verified license in npm metadata for 1.17.0 is BSD-3-Clause.",
+      "capabilityTier": "local-operational",
+      "required": true
     },
     {
       "id": "supabase-mcp",
@@ -346,27 +577,49 @@
       "type": "mcp-server",
       "officialSource": "https://supabase.com/docs/guides/ai-tools",
       "license": "Apache-2.0",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http", "stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http",
+        "stdio"
+      ],
       "authRequired": true,
       "authMethod": "oauth-2.1-or-pat",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["SUPABASE_ACCESS_TOKEN"],
+      "optionalEnvVars": [
+        "SUPABASE_ACCESS_TOKEN"
+      ],
       "installMethod": "Remote Streamable HTTP https://mcp.supabase.com/mcp?read_only=true&features=docs,database,debugging (or stdio @supabase/mcp-server-supabase@0.22.0)",
       "endpoint": "https://mcp.supabase.com/mcp?read_only=true&features=docs,database,debugging",
       "localFallbackEndpoint": "http://localhost:54321/mcp",
       "packageSpec": "@supabase/mcp-server-supabase",
       "pinnedVersion": "0.22.0",
-      "capabilities": ["schema-inspection", "read-only-sql", "supabase-docs", "db-debugging", "migrations-with-approval"],
-      "taskCategories": ["database-operation", "new-backend-feature", "full-stack-feature", "security-issue", "production-incident"],
+      "capabilities": [
+        "schema-inspection",
+        "read-only-sql",
+        "supabase-docs",
+        "db-debugging",
+        "migrations-with-approval"
+      ],
+      "taskCategories": [
+        "database-operation",
+        "new-backend-feature",
+        "full-stack-feature",
+        "security-issue",
+        "production-incident"
+      ],
       "permissions": "read-only-default (migrations/writes require explicit approval)",
       "estimatedOverhead": "medium",
       "healthCheckMethod": "http-reachability:https://mcp.supabase.com/mcp",
-      "fallbackStrategy": "Use Supabase CLI or local migration SQL files with manual review",
+      "fallbackStrategy": "Local PostgreSQL or SQLite with parameterized database adapters",
       "defaultProfile": "infra",
       "availability": "available-requires-auth",
       "readOnlyDefault": true,
-      "notes": "Always scope remote URL with read_only=true by default and minimal features query params."
+      "notes": "Always scope remote URL with read_only=true by default and minimal features query params.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "vercel-mcp",
@@ -376,8 +629,13 @@
       "type": "mcp-server",
       "officialSource": "https://vercel.com/docs/mcp",
       "license": "Proprietary (Vercel Terms of Service)",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http"
+      ],
       "authRequired": true,
       "authMethod": "oauth-2.1",
       "requiredEnvVars": [],
@@ -386,16 +644,29 @@
       "endpoint": "https://mcp.vercel.com",
       "packageSpec": null,
       "pinnedVersion": null,
-      "capabilities": ["deployment-status", "runtime-logs", "build-logs", "project-info", "docs-search"],
-      "taskCategories": ["deployment", "production-incident", "performance-optimization", "seo"],
+      "capabilities": [
+        "deployment-status",
+        "runtime-logs",
+        "build-logs",
+        "project-info",
+        "docs-search"
+      ],
+      "taskCategories": [
+        "deployment",
+        "production-incident",
+        "performance-optimization",
+        "seo"
+      ],
       "permissions": "read-only-default (deploy/env edits require explicit approval)",
       "estimatedOverhead": "low",
       "healthCheckMethod": "http-reachability:https://mcp.vercel.com",
-      "fallbackStrategy": "Use Vercel CLI (vercel logs/inspect) with user approval",
+      "fallbackStrategy": "Local production builds and deployment configuration (Vercel Agent Skills preserved independently)",
       "defaultProfile": "optional",
       "availability": "optional-excluded-from-required",
       "readOnlyDefault": true,
-      "notes": "Excluded from DevForge v1.2.0 required operational integrations. Preserved strictly as an optional remote OAuth endpoint. Vercel Agent Skills (#8) remains active independently."
+      "notes": "Excluded from DevForge v1.2.0 required operational integrations. Preserved strictly as an optional remote OAuth endpoint. Vercel Agent Skills (#8) remains active independently.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "sentry-mcp",
@@ -405,26 +676,47 @@
       "type": "mcp-server",
       "officialSource": "https://docs.sentry.io/",
       "license": "FSL-1.1-ALv2",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["streamable-http", "stdio"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "streamable-http",
+        "stdio"
+      ],
       "authRequired": true,
       "authMethod": "oauth-2.1-or-token",
       "requiredEnvVars": [],
-      "optionalEnvVars": ["SENTRY_AUTH_TOKEN", "SENTRY_ACCESS_TOKEN"],
+      "optionalEnvVars": [
+        "SENTRY_AUTH_TOKEN",
+        "SENTRY_ACCESS_TOKEN"
+      ],
       "installMethod": "Remote Streamable HTTP https://mcp.sentry.dev/mcp (or stdio @sentry/mcp-server@4.9.0)",
       "endpoint": "https://mcp.sentry.dev/mcp",
       "packageSpec": "@sentry/mcp-server",
       "pinnedVersion": "4.9.0",
-      "capabilities": ["error-issues", "stack-traces", "release-health", "trace-lookup"],
-      "taskCategories": ["production-incident", "bug-fix", "performance-optimization", "deployment"],
+      "capabilities": [
+        "error-issues",
+        "stack-traces",
+        "release-health",
+        "trace-lookup"
+      ],
+      "taskCategories": [
+        "production-incident",
+        "bug-fix",
+        "performance-optimization",
+        "deployment"
+      ],
       "permissions": "read-only-default",
       "estimatedOverhead": "low",
       "healthCheckMethod": "http-reachability:https://mcp.sentry.dev/mcp",
-      "fallbackStrategy": "Ask user for stack trace/error log or inspect local logs",
+      "fallbackStrategy": "Structured logging and local error monitoring",
       "defaultProfile": "infra",
       "availability": "available-requires-auth",
       "readOnlyDefault": true,
-      "notes": "FSL-1.1-ALv2 converts to Apache-2.0 after 2 years."
+      "notes": "FSL-1.1-ALv2 converts to Apache-2.0 after 2 years.",
+      "capabilityTier": "optional-auth",
+      "required": false
     },
     {
       "id": "devforge-fast-engine",
@@ -434,8 +726,13 @@
       "type": "native-engine",
       "officialSource": "local://devforge/references/fast-execution.md",
       "license": "MIT",
-      "supportedAgents": ["antigravity", "claude-code"],
-      "supportedTransports": ["native"],
+      "supportedAgents": [
+        "antigravity",
+        "claude-code"
+      ],
+      "supportedTransports": [
+        "native"
+      ],
       "authRequired": false,
       "authMethod": "none",
       "requiredEnvVars": [],
@@ -443,7 +740,14 @@
       "installMethod": "Built directly into DevForge",
       "packageSpec": "devforge-native",
       "pinnedVersion": "1.0.0",
-      "capabilities": ["mode-selection", "minimal-context-retrieval", "task-routing", "local-non-secret-context-cache", "focused-verification", "time-to-first-edit-tracking"],
+      "capabilities": [
+        "mode-selection",
+        "minimal-context-retrieval",
+        "task-routing",
+        "local-non-secret-context-cache",
+        "focused-verification",
+        "time-to-first-edit-tracking"
+      ],
       "taskCategories": [
         "small-code-change",
         "bug-fix",
@@ -467,7 +771,16 @@
       "defaultProfile": "core",
       "availability": "operational-native",
       "readOnlyDefault": true,
-      "notes": "Core native orchestration engine; runs zero external network calls."
+      "notes": "Core native orchestration engine; runs zero external network calls.",
+      "capabilityTier": "local-operational",
+      "required": true
     }
-  ]
+  ],
+  "capabilityTiers": {
+    "local-operational": "Local and operational (zero external auth required)",
+    "public-operational": "Public and operational (works without API key; optional key for rate limits)",
+    "optional-auth": "Optional authentication required (never blocks; automatic fallback used when unauthenticated)",
+    "unavailable-fallback": "Unavailable with fallback (missing optional runtime/binary; automatic fallback active)",
+    "unsupported": "Unsupported in current environment/host"
+  }
 }

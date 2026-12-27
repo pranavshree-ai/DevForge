@@ -233,15 +233,32 @@ def evaluate_integration(
             detail = f"Node/npx ready for {item.get('packageSpec')}@{item.get('pinnedVersion') or 'latest'} (use --probe-stdio to verify handshake)"
             remediation = ""
 
+    tier = item.get("capabilityTier", "local-operational")
+    if status in ("Missing dependency", "Configuration error") and item.get("fallbackStrategy"):
+        display_tier = "Unavailable with fallback"
+    elif tier == "local-operational":
+        display_tier = "Local and operational"
+    elif tier == "public-operational":
+        display_tier = "Public and operational"
+    elif tier == "optional-auth":
+        display_tier = "Optional authentication required"
+    elif tier == "unsupported":
+        display_tier = "Unsupported"
+    else:
+        display_tier = tier
+
     return {
         "number": item["number"],
         "id": item_id,
         "name": item["name"],
         "group": item["group"],
+        "capabilityTier": display_tier,
+        "fallbackStrategy": item.get("fallbackStrategy", ""),
         "status": status,
         "configuredAntigravity": is_configured_agy,
         "configuredClaudeCode": is_configured_cc,
         "authRequired": item.get("authRequired", False),
+        "required": item.get("required", True),
         "detail": detail,
         "remediation": remediation,
     }
@@ -280,7 +297,7 @@ def main() -> int:
         for k, v in runtimes.items():
             mark = "OK" if v != "NOT_FOUND" else "MISSING"
             print(f"  {k:<8} [{mark:<7}] {v}")
-        print("\nIntegrations (15):")
+        print("\nIntegrations (15) — Operational vs Fallback Tiers:")
         for r in results:
             cfg = []
             if r["configuredAntigravity"]:
@@ -288,9 +305,11 @@ def main() -> int:
             if r["configuredClaudeCode"]:
                 cfg.append("CC")
             cfg_str = ",".join(cfg) if cfg else "-"
-            print(f"  {r['number']:>2}. {r['name']:<32} [{r['status']:<23}] cfg={cfg_str:<6} {r['detail']}")
-            if r["remediation"]:
-                print(f"      -> Remediation: {r['remediation']}")
+            print(f"  {r['number']:>2}. {r['name']:<32} [{r['status']:<23}] ({r['capabilityTier']}) cfg={cfg_str}")
+            if r.get("fallbackStrategy") and r["status"] != "Operational":
+                print(f"      Fallback: {r['fallbackStrategy']}")
+            elif r["detail"]:
+                print(f"      Detail:   {r['detail']}")
     return 0
 
 

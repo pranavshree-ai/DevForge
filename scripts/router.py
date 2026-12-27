@@ -287,16 +287,56 @@ def select_tools(
     return primary, optional, refs or ["references/fast-execution.md"]
 
 
+def resolve_fallbacks(
+    tool_ids: list[str],
+    registry: dict[str, Any],
+    authenticated_ids: set[str] | None = None,
+    unavailable_ids: set[str] | None = None,
+) -> tuple[list[str], list[dict[str, str]]]:
+    """Return (active_tools, fallback_actions) without blocking on unauthenticated optional tools."""
+    auth_ok = authenticated_ids or set()
+    unavail = unavailable_ids or set()
+    by_id = {item["id"]: item for item in registry.get("integrations", [])}
+    active: list[str] = []
+    fallbacks: list[dict[str, str]] = []
+
+    for tid in tool_ids:
+        item = by_id.get(tid)
+        if not item:
+            continue
+        tier = item.get("capabilityTier", "local-operational")
+        needs_auth = tier == "optional-auth" or bool(item.get("authRequired"))
+        if tid in unavail or (needs_auth and tid not in auth_ok):
+            reason = "unavailable" if tid in unavail else "optional-auth-missing"
+            fallbacks.append({
+                "tool": tid,
+                "reason": reason,
+                "capabilityTier": "unavailable-fallback" if tid in unavail else tier,
+                "fallback": item.get("fallbackStrategy", "Native agent capability"),
+                "blocking": "false",
+            })
+        else:
+            active.append(tid)
+    if "devforge-fast-engine" not in active and "devforge-fast-engine" in by_id:
+        active.insert(0, "devforge-fast-engine")
+    return active, fallbacks
+
+
 def route_task(
     prompt: str,
     mode_override: str | None = None,
     context: dict[str, Any] | None = None,
     registry: dict[str, Any] | None = None,
+    authenticated_ids: set[str] | None = None,
+    unavailable_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     reg = registry or load_registry()
     categories = classify_task(prompt)
     mode = select_mode(categories, prompt, mode_override)
     primary, optional, refs = select_tools(prompt, categories, mode, reg, context)
+    active_primary, fallbacks_used = resolve_fallbacks(
+        primary, reg, authenticated_ids=authenticated_ids, unavailable_ids=unavailable_ids
+    )
     approval_required = mode == "PRODUCTION" and any(
         kw in prompt.lower()
         for kw in (
@@ -309,6 +349,9 @@ def route_task(
         "mode": mode,
         "categories": categories,
         "primaryTools": primary,
+        "activeTools": active_primary,
+        "fallbacks": fallbacks_used,
+        "authBlocked": False,
         "optionalTools": optional,
         "referencesToLoad": refs,
         "approvalGateRequired": approval_required,
@@ -349,6 +392,9 @@ def main() -> int:
         print(f"Mode: {result['mode']}")
         print(f"Categories: {', '.join(result['categories'])}")
         print(f"Primary Tools ({result['selectedCount']}/{result['totalRegistryIntegrations']}): {', '.join(result['primaryTools'])}")
+        if result["fallbacks"]:
+            fb_str = "; ".join(f"{f['tool']} -> {f['fallback']}" for f in result["fallbacks"])
+            print(f"Automatic Fallbacks (non-blocking): {fb_str}")
         if result["optionalTools"]:
             print(f"Optional Tools: {', '.join(result['optionalTools'])}")
         print(f"References to Load: {', '.join(result['referencesToLoad'])}")
