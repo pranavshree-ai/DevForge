@@ -1,0 +1,30 @@
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Local databases, caches & auth stores
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.devforge/
+.serena/
+.playwright-mcp/
+backups/
+
+# Runtime & build artifacts
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+*.log
+*.zip
+*.sha256
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

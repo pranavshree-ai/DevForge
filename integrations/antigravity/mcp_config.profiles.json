@@ -1,0 +1,78 @@
+{
+  "$comment": "DevForge MCP configuration profiles for Google Antigravity (~/.gemini/config/mcp_config.json or plugin mcp_config.json). Uses Streamable HTTP 'url' or stdio 'command'/'args'. No secrets are embedded.",
+  "profiles": {
+    "core": {
+      "mcpServers": {
+        "context7": {
+          "command": "npx",
+          "args": ["-y", "@upstash/context7-mcp@4.9.15"]
+        },
+        "playwright": {
+          "command": "npx",
+          "args": ["-y", "@playwright/mcp@0.0.88"]
+        }
+      }
+    },
+    "design": {
+      "mcpServers": {
+        "shadcn": {
+          "command": "npx",
+          "args": ["-y", "shadcn@4.24.1", "mcp"]
+        },
+        "figma": {
+          "url": "https://mcp.figma.com/mcp"
+        },
+        "21st": {
+          "url": "https://21st.dev/api/mcp"
+        }
+      }
+    },
+    "testing": {
+      "mcpServers": {
+        "playwright": {
+          "command": "npx",
+          "args": ["-y", "@playwright/mcp@0.0.88"]
+        },
+        "chrome-devtools": {
+          "command": "npx",
+          "args": ["-y", "chrome-devtools-mcp@1.17.0"]
+        }
+      }
+    },
+    "infra": {
+      "mcpServers": {
+        "github": {
+          "url": "https://api.githubcopilot.com/mcp/readonly"
+        },
+        "supabase": {
+          "url": "https://mcp.supabase.com/mcp?read_only=true&features=docs,database,debugging"
+        },
+        "vercel": {
+          "url": "https://mcp.vercel.com"
+        },
+        "sentry": {
+          "url": "https://mcp.sentry.dev/mcp"
+        }
+      }
+    },
+    "optional-uv": {
+      "mcpServers": {
+        "serena": {
+          "command": "serena",
+          "args": ["start-mcp-server", "--headless", "--agent-interface", "tools", "--project-from-cwd", "--enable-web-dashboard", "false", "--open-web-dashboard", "false"]
+        }
+      }
+    },
+    "optional-magic": {
+      "mcpServers": {
+        "magic-21st": {
+          "command": "npx",
+          "args": ["-y", "@21st-dev/magic@0.2.3"],
+          "env": {
+            "API_KEY": "${TWENTY_FIRST_API_KEY}"
+          }
+        }
+      }
+    }
+  }
+}

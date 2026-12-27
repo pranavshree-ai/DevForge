@@ -1,0 +1,91 @@
+{
+  "$comment": "DevForge MCP configuration profiles for Anthropic Claude Code (registered via 'claude mcp add-json --scope user <name> <json>' or merged into project .mcp.json). No secrets are embedded.",
+  "profiles": {
+    "core": {
+      "mcpServers": {
+        "context7": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "@upstash/context7-mcp@4.9.15"]
+        },
+        "playwright": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "@playwright/mcp@0.0.88"]
+        }
+      }
+    },
+    "design": {
+      "mcpServers": {
+        "shadcn": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "shadcn@4.24.1", "mcp"]
+        },
+        "figma": {
+          "type": "http",
+          "url": "https://mcp.figma.com/mcp"
+        },
+        "21st": {
+          "type": "http",
+          "url": "https://21st.dev/api/mcp"
+        }
+      }
+    },
+    "testing": {
+      "mcpServers": {
+        "playwright": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "@playwright/mcp@0.0.88"]
+        },
+        "chrome-devtools": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "chrome-devtools-mcp@1.17.0"]
+        }
+      }
+    },
+    "infra": {
+      "mcpServers": {
+        "github": {
+          "type": "http",
+          "url": "https://api.githubcopilot.com/mcp/readonly"
+        },
+        "supabase": {
+          "type": "http",
+          "url": "https://mcp.supabase.com/mcp?read_only=true&features=docs,database,debugging"
+        },
+        "vercel": {
+          "type": "http",
+          "url": "https://mcp.vercel.com"
+        },
+        "sentry": {
+          "type": "http",
+          "url": "https://mcp.sentry.dev/mcp"
+        }
+      }
+    },
+    "optional-uv": {
+      "mcpServers": {
+        "serena": {
+          "type": "stdio",
+          "command": "serena",
+          "args": ["start-mcp-server", "--headless", "--agent-interface", "tools", "--project-from-cwd", "--enable-web-dashboard", "false", "--open-web-dashboard", "false"]
+        }
+      }
+    },
+    "optional-magic": {
+      "mcpServers": {
+        "magic-21st": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "@21st-dev/magic@0.2.3"],
+          "env": {
+            "API_KEY": "${TWENTY_FIRST_API_KEY}"
+          }
+        }
+      }
+    }
+  }
+}

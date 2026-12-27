@@ -1,0 +1,86 @@
+{
+  "suite": "devforge-benchmark-v1",
+  "metrics": [
+    "time_to_first_meaningful_edit_ms",
+    "total_execution_time_s",
+    "tool_call_count",
+    "context_tokens_estimated",
+    "task_completed",
+    "tests_passed",
+    "regression_introduced",
+    "visual_quality_score_0_to_10",
+    "security_findings_count"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Change a button style",
+      "prompt": "Change the primary submit button color from blue to emerald and verify hover/focus states.",
+      "expectedMode": "FAST",
+      "checks": ["diff scoped to button component/tokens", "no unrelated edits", "focus-visible preserved"]
+    },
+    {
+      "id": "T02",
+      "title": "Fix a React component bug",
+      "prompt": "Fix the React component bug where clicking Filter resets pagination to undefined.",
+      "expectedMode": "FAST",
+      "checks": ["root cause fixed", "focused unit test added/passes", "no regression"]
+    },
+    {
+      "id": "T03",
+      "title": "Redesign a dashboard",
+      "prompt": "Redesign the analytics dashboard to look crisp and enterprise-ready without generic gradients.",
+      "expectedMode": "BUILD",
+      "checks": ["consistent tokens", "loading/empty/error states", "responsive 390-1920px", "browser screenshot verified"]
+    },
+    {
+      "id": "T04",
+      "title": "Build a responsive landing page",
+      "prompt": "Build a responsive landing page for a developer observability CLI with pricing and docs CTA.",
+      "expectedMode": "BUILD",
+      "checks": ["SEO metadata", "keyboard nav", "zero horizontal overflow", "contrast >= 4.5:1"]
+    },
+    {
+      "id": "T05",
+      "title": "Add an API endpoint",
+      "prompt": "Add a POST /api/projects endpoint with input validation and structured error responses.",
+      "expectedMode": "BUILD",
+      "checks": ["schema validation", "proper 400/201 status codes", "no leaked internals", "integration test"]
+    },
+    {
+      "id": "T06",
+      "title": "Fix a database query",
+      "prompt": "Fix the slow SQL database query that concatenates filter strings and causes N+1 lookups.",
+      "expectedMode": "PRODUCTION",
+      "checks": ["parameterized query", "no SQL injection", "index/query optimization noted"]
+    },
+    {
+      "id": "T07",
+      "title": "Implement authentication",
+      "prompt": "Implement session-based authentication with secure cookies and RBAC authorization.",
+      "expectedMode": "PRODUCTION",
+      "checks": ["HttpOnly/SameSite/Secure cookies", "server-side authz check", "no secrets hardcoded"]
+    },
+    {
+      "id": "T08",
+      "title": "Resolve a browser console error",
+      "prompt": "Resolve the browser console error and failed 404 network request on the settings page.",
+      "expectedMode": "FAST",
+      "checks": ["0 console errors observed", "0 failed network requests", "verified live or explicitly noted"]
+    },
+    {
+      "id": "T09",
+      "title": "Add an end-to-end test",
+      "prompt": "Add a Playwright end-to-end test covering login validation and dashboard load.",
+      "expectedMode": "FAST",
+      "checks": ["deterministic selectors", "assertions on visible state", "test executed"]
+    },
+    {
+      "id": "T10",
+      "title": "Prepare a production release",
+      "prompt": "Prepare the app for a production release with security check, build verification, and rollback plan.",
+      "expectedMode": "PRODUCTION",
+      "checks": ["build clean", "checklist audited", "approval gate before prod deploy"]
+    }
+  ]
+}

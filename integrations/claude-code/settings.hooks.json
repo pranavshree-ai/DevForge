@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${USERPROFILE}/.claude/skills/devforge/scripts/safety_guard.py\" --agent claude-code",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

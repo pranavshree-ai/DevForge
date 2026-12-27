@@ -1,0 +1,212 @@
+{
+  "suite": "devforge-benchmark-v1",
+  "kind": "deterministic-routing-eval",
+  "executedAt": "2026-12-19T14:49:08Z",
+  "summary": {
+    "taskCount": 10,
+    "modeAccuracy": "10/10",
+    "avgPrimaryToolsSelected": 2.0,
+    "totalRegistryIntegrations": 15,
+    "totalRoutingTimeMs": 25.133,
+    "liveA_B_AgentRuns": "NOT_EXECUTED"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Change a button style",
+      "expectedMode": "FAST",
+      "actualMode": "FAST",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine"
+      ],
+      "optionalTools": [],
+      "referencesToLoad": [
+        "references/fast-execution.md"
+      ],
+      "routingLatencyMs": 6.457,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T02",
+      "title": "Fix a React component bug",
+      "expectedMode": "FAST",
+      "actualMode": "FAST",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "vercel-agent-skills"
+      ],
+      "optionalTools": [],
+      "referencesToLoad": [
+        "references/fast-execution.md"
+      ],
+      "routingLatencyMs": 1.739,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T03",
+      "title": "Redesign a dashboard",
+      "expectedMode": "BUILD",
+      "actualMode": "BUILD",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "ui-ux-pro-max",
+        "anthropic-frontend-design",
+        "playwright-mcp"
+      ],
+      "optionalTools": [
+        "shadcn-mcp"
+      ],
+      "referencesToLoad": [
+        "references/design-intelligence.md",
+        "references/frontend-standards.md"
+      ],
+      "routingLatencyMs": 1.947,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T04",
+      "title": "Build a responsive landing page",
+      "expectedMode": "BUILD",
+      "actualMode": "BUILD",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "ui-ux-pro-max",
+        "anthropic-frontend-design",
+        "playwright-mcp"
+      ],
+      "optionalTools": [
+        "context7-mcp",
+        "github-mcp"
+      ],
+      "referencesToLoad": [
+        "references/design-intelligence.md",
+        "references/frontend-standards.md"
+      ],
+      "routingLatencyMs": 1.881,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T05",
+      "title": "Add an API endpoint",
+      "expectedMode": "BUILD",
+      "actualMode": "BUILD",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine"
+      ],
+      "optionalTools": [
+        "context7-mcp"
+      ],
+      "referencesToLoad": [
+        "references/fast-execution.md",
+        "references/backend-standards.md"
+      ],
+      "routingLatencyMs": 1.834,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T06",
+      "title": "Fix a database query",
+      "expectedMode": "PRODUCTION",
+      "actualMode": "PRODUCTION",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "vercel-agent-skills"
+      ],
+      "optionalTools": [
+        "supabase-mcp"
+      ],
+      "referencesToLoad": [
+        "references/fast-execution.md",
+        "references/backend-standards.md",
+        "references/security-standards.md",
+        "references/frontend-standards.md"
+      ],
+      "routingLatencyMs": 2.353,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T07",
+      "title": "Implement authentication",
+      "expectedMode": "PRODUCTION",
+      "actualMode": "PRODUCTION",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine"
+      ],
+      "optionalTools": [],
+      "referencesToLoad": [
+        "references/security-standards.md",
+        "references/production-checklist.md"
+      ],
+      "routingLatencyMs": 2.421,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T08",
+      "title": "Resolve a browser console error",
+      "expectedMode": "FAST",
+      "actualMode": "FAST",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "chrome-devtools-mcp"
+      ],
+      "optionalTools": [],
+      "referencesToLoad": [
+        "references/fast-execution.md"
+      ],
+      "routingLatencyMs": 2.302,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T09",
+      "title": "Add an end-to-end test",
+      "expectedMode": "FAST",
+      "actualMode": "FAST",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine",
+        "playwright-mcp"
+      ],
+      "optionalTools": [],
+      "referencesToLoad": [
+        "references/testing-standards.md"
+      ],
+      "routingLatencyMs": 1.737,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    },
+    {
+      "id": "T10",
+      "title": "Prepare a production release",
+      "expectedMode": "PRODUCTION",
+      "actualMode": "PRODUCTION",
+      "modeMatched": true,
+      "selectedTools": [
+        "devforge-fast-engine"
+      ],
+      "optionalTools": [
+        "supabase-mcp",
+        "vercel-mcp"
+      ],
+      "referencesToLoad": [
+        "references/production-checklist.md",
+        "references/security-standards.md",
+        "references/backend-standards.md"
+      ],
+      "routingLatencyMs": 1.977,
+      "liveAgentRun": "NOT_EXECUTED (run manually in a target fixture project with/without DevForge)"
+    }
+  ],
+  "visualQualityRubric": {
+    "0-3": "Broken layout, overflow, missing states, or generic AI clutter",
+    "4-6": "Functional but inconsistent tokens, weak hierarchy, or incomplete responsive behavior",
+    "7-8": "Clean hierarchy, consistent tokens, responsive across key viewports, accessible states",
+    "9-10": "Distinctive domain-appropriate craft, zero console/network errors, verified at 390-1920px"
+  }
+}
